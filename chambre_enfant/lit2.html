@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lit 2</title>
+    <link rel="stylesheet" href="OneProduct.css">
+    <style>
+
+    </style>
+</head>
+<body>
+    <nav class="navigateur">
+        <div class="contenu" >
+            <a href="../accuiel.html" class="logo"><img src="logo.png" title="logo"></a>
+            <div class="recherche">
+                <input type="text" class="barre_recherche"  id="searchInput" placeholder="Rechercher un meuble...">
+                <button id="searchBtn"><span class="icon_recherche"><img src="recherche.png"></span></button>
+            </div>
+            <div class="icons">
+                <div class="social">
+                    <a href="#"><img src="facebook.png" title="facebook" class="facebook"></a>
+                    <a href="#" ><img src="instagramme.png" title="instagramme" class="instagramme"></a>
+                </div>
+                <div class="chariot">
+                    <img src="panier.png" title="chariot">
+                    <span class="cart-badge" id="cart-count">0</span>
+                </div>
+                <div class="compte">
+                    <a href="../inscription.html"><img src="utilisateur.png" title="compte"></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="breadcrumb">
+        <a href="file:///C:/Users/LENOVO/Desktop/IA1/projet%20semstertiel/accuiel.html">Accueil</a> / <a href="file:///C:/Users/LENOVO/Desktop/IA1/projet%20semstertiel/sallon/salon.html">Salon</a>
+    </div>
+
+    <div class="product-container">
+        <div class="product-gallery">
+            <div class="main-image" id="mainImage">
+                <img src="Lit_enfant_simple1.jpg" alt="lit">
+            </div>
+            <div class="thumbnail-container">
+                <div class="thumbnail active" onclick="changeImage('Lit_enfant_simple1.jpg')">
+                    <img src="Lit_enfant_simple1.jpg" alt="Vue 1">
+                </div>
+                <div class="thumbnail" onclick="changeImage('Lit_enfant_simpleM2.jpg')">
+                    <img src="Lit_enfant_simpleM2.jpg" alt="Vue 2">
+                </div>
+            </div>
+        </div>
+<div class="product-details">
+    <div class="product-badge">LIT</div>
+    <h1 class="product-title">Lit moderne – Confort & Design</h1>
+    <p class="product-subtitle">Collection Contemporaine – Style Élégant</p>
+
+    <div class="rating">
+        <div class="stars">★★★★★</div>
+        <span class="reviews">(72 Avis)</span>
+    </div>
+
+    <div class="price-section">
+        <div class="price">1 299 DT</div>
+        <p class="tax-info">Taxe incluse. Livraison gratuite partout en Tunisie.</p>
+    </div>
+
+    <p class="description">
+        Ce lit moderne allie confort et esthétique pour garantir des nuits paisibles. 
+        Son design contemporain s’intègre parfaitement dans toutes les chambres modernes. 
+        Fabriqué avec des matériaux robustes et durables, il offre une assise stable et 
+        un cadre élégant, idéal pour créer un espace de repos harmonieux.
+    </p>
+
+    <div class="features-list">
+        <h3>CARACTÉRISTIQUES PRINCIPALES</h3>
+        <ul>
+            <li>Structure solide en bois massif et MDF de haute qualité</li>
+            <li>Design moderne avec lignes épurées</li>
+            <li>Support stable pour matelas standard</li>
+            <li>Finition résistante et facile à nettoyer</li>
+            <li>Dimensions : 200cm L × 160cm P × 40cm H (Queen)</li>
+            <li>Compatible avec matelas de différentes épaisseurs</li>
+            <li>Montage simple et sécurisé</li>
+            <li>Garantie fabricant de 2 ans incluse</li>
+        </ul>
+    </div>
+            <div class="options-section">
+                <label class="option-label">QUANTITÉ</label>
+                <div class="quantity-selector">
+                    <button class="qty-btn" onclick="changeQty(-1)">−</button>
+                    <input type="number" class="qty-input" id="quantity" value="1" min="1" max="10">
+                    <button class="qty-btn" onclick="changeQty(1)">+</button>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="add-to-cart-btn" onclick="addToCart()">AJOUTER AU PANIER</button>
+                <button class="wishlist-btn" onclick="toggleWishlist(this)">♡</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="related-products">
+        <h2>VOUS AIMEREZ AUSSI</h2>
+        <div class="related-grid">
+            <div class="related-card">
+                <div class="related-icon">
+                    <img src="Lit_enfant_simple.jpg" alt="lit">
+                </div>
+                <div class="related-name">Lit</div>
+                <div class="related-price">349 DT</div>
+            </div>
+            <div class="related-card">
+                <div class="related-icon">
+                    <img src="Armoire_chambre_enfant.jpg" alt="arremoir">
+                </div>
+                <div class="related-name">arremoir</div>
+                <div class="related-price">599 DT</div>
+            </div>
+            <div class="related-card">
+                <div class="related-icon">
+                    <img src="Bureau_enfant_avec_étagères.jpg" alt="bureau">
+                </div>
+                <div class="related-name">bureau</div>
+                <div class="related-price">299 DT</div>
+            </div>
+            <div class="related-card">
+                <div class="related-icon">
+                    <img src="table_de_nuit_enfant.jpg" alt="table de nuit">
+                </div>
+                <div class="related-name">table de nuit</div>
+                <div class="related-price">449 DT</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>À PROPOS</h3>
+                <p>Nous créons des meubles intemporels qui allient design minimaliste et qualité exceptionnelle.</p>
+            </div>
+            <div class="footer-section">
+                <h3>LIENS RAPIDES</h3>
+                <a href="#">Tout Voir</a>
+                <a href="#">Nouveautés</a>
+                <a href="#">Meilleures Ventes</a>
+                <a href="#">Promotions</a>
+            </div>
+            <div class="footer-section">
+                <h3>SERVICE CLIENT</h3>
+                <a href="#">Contactez-nous</a>
+                <a href="#">Livraison</a>
+                <a href="#">Retours</a>
+                <a href="#">FAQ</a>
+            </div>
+            <div class="footer-section">
+                <h3>SUIVEZ-NOUS</h3>
+                <a href="#">Instagram</a>
+                <a href="#">Pinterest</a>
+                <a href="#">Facebook</a>
+                <a href="#">Newsletter</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 NOIR & BLANC | TOUS DROITS RÉSERVÉS
+        </div>
+    </footer>
+
+    <script>
+        function changeImage(url, thumbnail) {
+            const mainImg = document.querySelector('#mainImage img');
+            mainImg.src = url;
+            
+            // Update active thumbnail
+            document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+            if (thumbnail) thumbnail.classList.add('active');
+        }
+
+        function changeQty(delta) {
+            const input = document.getElementById('quantity');
+            let value = parseInt(input.value) + delta;
+            if (value < 1) value = 1;
+            if (value > 10) value = 10;
+            input.value = value;
+        }
+
+        function addToCart() {
+            const qty = document.getElementById('quantity').value;
+            const currentCount = parseInt(document.getElementById('cart-count').textContent);
+            document.getElementById('cart-count').textContent = currentCount + parseInt(qty);
+            alert(`Ajouté ${qty} × LIT !\nTotal: ${1299 * qty} DT`);
+        }
+
+        function toggleWishlist(btn) {
+            if (btn.innerHTML === '♡') {
+                btn.innerHTML = '♥';
+                alert('Ajouté à la liste de souhaits!');
+            } else {
+                btn.innerHTML = '♡';
+                alert('Retiré de la liste de souhaits!');
+            }
+        }
+    </script>
+        <script>
+    document.getElementById('searchBtn').addEventListener('click', redirectToProducts);
+    document.getElementById('searchInput').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            redirectToProducts();
+        }
+    });
+
+    function redirectToProducts() {
+        const query = document.getElementById('searchInput').value.trim();
+        if (query) {
+            // Passer la recherche comme paramètre URL
+            window.location.href = `../Allproduct.html?search=${encodeURIComponent(query)}`;
+        }
+    }
+</script>
+</body>
+</html>

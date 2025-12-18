@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Meuble Online</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <script src='main.js'></script>
+</head>
+<body>
+    <style>
+        /* RÉINITIALISATION */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f5f5;
+}
+
+/* BARRE DE NAVIGATION */
+.navigateur {
+    background: white;
+    padding: 1.2rem 2rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+}
+
+.contenu {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+/* LOGO */
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo img {
+    height: 70px;
+    width: auto;
+    transition: transform 0.3s;
+}
+
+.logo:hover img {
+    transform: scale(1.05);
+}
+
+/* BARRE DE RECHERCHE */
+.recherche {
+    flex: 1;
+    max-width: 500px;
+    position: relative;
+}
+
+.barre_recherche {
+    width: 100%;
+    padding: 0.8rem 3rem 0.8rem 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 25px;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.barre_recherche:focus {
+    outline: none;
+    border-color: #000000;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.icon_recherche {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon_recherche img {
+    width: 20px;
+    height: 35px;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+    padding-bottom: 15px;
+}
+
+.icon_recherche:hover img {
+    opacity: 1;
+}
+
+/* RÉSEAUX SOCIAUX */
+.social {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    transition: all 0.3s;
+    text-decoration: none;
+    overflow: hidden;
+}
+
+.social a:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.facebook {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.instagramme {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* CHARIOT */
+.chariot {
+    position: relative;
+    width: 45px;
+    height: 45px;
+    background: #000000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.chariot:hover {
+    background: #595959;
+    transform: scale(1.1);
+}
+
+.chariot img {
+    width: 24px;
+    height: 24px;
+    filter: brightness(0) invert(1);
+}
+
+.cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #ff4757;
+    color: white;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* COMPTE */
+.compte {
+    display: flex;
+    align-items: center;
+}
+
+.compte a {
+    width: 45px;
+    height: 45px;
+    background: black;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    text-decoration: none;
+    overflow: hidden;
+}
+
+.compte a:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.compte img {
+    width: 24px;
+    height: 24px;
+    filter: brightness(0) invert(1);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .contenu {
+        gap: 1.5rem;
+    }
+    
+    .recherche {
+        max-width: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navigateur {
+        padding: 1rem;
+    }
+    
+    .contenu {
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: space-between;
+    }
+    
+    .logo img {
+        height: 50px;
+    }
+    
+    .recherche {
+        order: 5;
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    .social {
+        gap: 0.5rem;
+    }
+    
+    .social a,
+    .chariot,
+    .compte a {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .chariot img,
+    .compte img {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .contenu {
+        gap: 0.8rem;
+    }
+    
+    .logo img {
+        height: 40px;
+    }
+    
+    .social a,
+    .chariot,
+    .compte a {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .barre_recherche {
+        padding: 0.6rem 2.5rem 0.6rem 0.8rem;
+        font-size: 0.9rem;
+    }
+    
+    .icon_recherche img {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== NAVBAR ===== */
+.nav2 {
+    background-color: #000000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 15px 40px;
+    box-shadow: 0 2px 10px rgba(255, 255, 255, 0.785);
+    position: sticky;
+    top: 50px;
+    z-index: 1000;
+}
+.icons {
+    margin-left: auto;         /* pousse ce bloc au coin droit */
+    display: flex;
+    gap: 30px; 
+}
+
+
+/* Liens */
+.nav2 a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 8px 4px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* Animation underline */
+.nav2 a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: #f9fbff;
+    transition: width 0.3s ease;
+}
+
+/* Hover */
+.nav2 a:hover {
+    color: #ffffff;
+}
+.nav2 a:hover::after {
+    width: 100%;
+}
+
+/* Lien actif */
+.nav2 a.active {
+    color: #ffffff;
+    font-weight: 600;
+}
+.nav2 a.active::after {
+    width: 100%;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .nav2 {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+.submenu {
+    position: absolute;
+    top: 100%;  /* Positionné juste en dessous du lien parent */
+    left: 100%;
+    background: white;
+    min-width: 250px;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    opacity: 0;/*Le sous-menu est complètement transparent (invisible)*/
+    visibility: hidden;/*Le sous-menu est caché (ne peut pas être cliqué même s'il était là)*/
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    overflow: hidden;/*Cache tout contenu qui dépasserait du sous-menu (pour garder les coins arrondis propres)*/
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Afficher le sous-menu au survol du parent */
+.has-submenu:hover .submenu { /*Quand la souris survole l'élément parent*/
+    opacity: 1;/*Devient complètement visible*/
+    visibility: visible;/*Devient cliquable*/
+    transform: translateY(0);
+}
+
+/* Style des éléments du sous-menu */
+.submenu li {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.submenu li:last-child {
+    border-bottom: none;
+}
+
+/* Style des liens dans le sous-menu */
+.submenu a {
+    display: block;
+    padding: 15px 25px;
+    color: #000000;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Barre latérale au survol */
+.submenu a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    background: black;
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+/* Effet au survol des liens du sous-menu */
+.submenu a:hover {
+    background: linear-gradient(90deg, rgba(102, 126, 234, 0.1), transparent);
+    color: #000000;
+    padding-left: 30px;
+}
+
+.submenu a:hover::before {
+    transform: scaleY(1);
+}
+
+/* Position relative pour le parent qui contient le sous-menu */
+.has-submenu {
+    position: relative;
+}
+footer {
+    background: #000;
+    color: #fff;
+    padding: 60px 50px;
+    text-align: center;
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    text-align: left;
+    margin-bottom: 40px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.footer-section h3 {
+        margin-bottom: 20px;
+        letter-spacing: 2px;
+        font-size: 16px;
+}
+
+.footer-section p, .footer-section a {
+    color: #ccc;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.footer-section a:hover {
+        color: #fff;
+}
+
+.footer-bottom {
+    border-top: 1px solid #333;
+    padding-top: 30px;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+  /* Section Services */
+        .services-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 40px 20px;
+        }
+
+        .services-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .services-header h1 {
+            font-size: 42px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .services-header p {
+            font-size: 18px;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .service-card h3 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .service-details {
+            font-size: 14px;
+            color: #999;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .contact-section {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .contact-section p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .contact-item span {
+            font-size: 24px;
+        }
+
+    </style>
+    <nav class="navigateur">
+        <div class="contenu" >
+            <a href="accuiel.html" class="logo"><img src="logo.png" title="logo"></a>
+            <div class="recherche">
+                <input type="text" class="barre_recherche"  id="searchInput" placeholder="Rechercher un meuble...">
+                <button id="searchBtn"><span class="icon_recherche"><img src="recherche.png"></span></button>
+            </div>
+            <div class="icons">
+                <div class="social">
+                    <a href="#"><img src="facebook.png" title="facebook" class="facebook"></a>
+                    <a href="#" ><img src="instagramme.png" title="instagramme" class="instagramme"></a>
+                </div>
+                <div class="chariot">
+                    <img src="panier.png" title="chariot">
+                    <span class="cart-badge" id="cart-count">0</span>
+                </div>
+                <div class="compte">
+                    <a href="inscription.html"><img src="utilisateur.png" title="compte"></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="nav2">
+        <a href="accuiel.html" >Accueil</a>
+        <ul>
+            <li class="has-submenu">
+                <a href="#produits">Produits</a>
+                <ul class="submenu">
+                    <li><a href="sallon/salon.html" >Salon</a></li>
+                    <li><a href="cuisin/cuisin.html">Cuisine</a></li>
+                    <li><a href="bain/salle_bain.html">Salle de bain</a></li>
+                    <li><a href="chambre_enfant/chambre_enfant.html">Chambre d'enfant</a></li>
+                    <li><a href="Chambre_coucher/Chambre_coucher.html">Chambre à coucher</a></li>
+                    <li><a href="bureautique/Bureautique.html">Bureautique</a></li>
+
+                </ul>
+            </li>
+        </ul>
+        <a href="offre.html">Offres</a>
+        <a href="service.html" class="active">Services</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <section class="services-section">
+        <div class="services-header">
+            <h1>Nos Services</h1>
+            <p>Nous vous accompagnons à chaque étape pour vous offrir la meilleure expérience</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🚚</div>
+                <h3>Livraison Gratuite</h3>
+                <p>Profitez d'une livraison gratuite pour toute commande supérieure à 500 DT. Nos équipes assurent un transport soigné de vos meubles.</p>
+                <div class="service-details">Délai: 3-7 jours ouvrables</div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🔧</div>
+                <h3>Montage & Installation</h3>
+                <p>Notre équipe professionnelle s'occupe du montage et de l'installation de vos meubles directement chez vous.</p>
+                <div class="service-details">Service disponible sur demande</div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <h3>Conseil & Décoration</h3>
+                <p>Bénéficiez des conseils de nos experts en décoration d'intérieur pour aménager votre espace.</p>
+                <div class="service-details">Consultation gratuite</div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🔄</div>
+                <h3>Retour & Échange</h3>
+                <p>Retour gratuit sous 30 jours. Si un article ne vous convient pas, nous le reprenons sans frais.</p>
+                <div class="service-details">Garantie satisfaction 30 jours</div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🛡️</div>
+                <h3>Garantie Qualité</h3>
+                <p>Tous nos meubles sont garantis 2 ans. Nous assurons le SAV et les réparations si nécessaire.</p>
+                <div class="service-details">Garantie 2 ans</div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">💳</div>
+                <h3>Paiement Flexible</h3>
+                <p>Payez en plusieurs fois sans frais. Options de paiement en ligne sécurisées et à la livraison.</p>
+                <div class="service-details">3x ou 4x sans frais</div>
+            </div>
+        </div>
+
+        <div class="contact-section">
+            <h2>Besoin d'aide ?</h2>
+            <p>Notre équipe est à votre disposition pour répondre à toutes vos questions</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📞</span>
+                    <div>
+                        <strong>Téléphone</strong><br>
+                        +216 21921105
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <span>✉️</span>
+                    <div>
+                        <strong>Email</strong><br>
+                        bezzineetgazzeh@meubles-design.tn
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <span>🕐</span>
+                    <div>
+                        <strong>Horaires</strong><br>
+                        Lun-Sam: 9h-18h
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+        <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>ABOUT US</h3>
+                <p>We create timeless furniture pieces that blend minimalist design with exceptional quality.</p>
+            </div>
+            <div class="footer-section">
+                <h3>QUICK LINKS</h3>
+                <a href="#">Shop All</a>
+                <a href="#">New Arrivals</a>
+                <a href="#">Best Sellers</a>
+                <a href="#">Sale</a>
+            </div>
+            <div class="footer-section">
+                <h3>CUSTOMER SERVICE</h3>
+                <a href="#">Contact Us</a>
+                <a href="#">Shipping Info</a>
+                <a href="#">Returns</a>
+                <a href="#">FAQ</a>
+            </div>
+            <div class="footer-section">
+                <h3>CONNECT</h3>
+                <a href="#">Instagram</a>
+                <a href="#">Pinterest</a>
+                <a href="#">Facebook</a>
+                <a href="#">Newsletter</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 <!--brand name--> | ALL RIGHTS RESERVED
+        </div>
+    </footer>
+    <script>
+    document.getElementById('searchBtn').addEventListener('click', redirectToProducts);
+    document.getElementById('searchInput').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            redirectToProducts();
+        }
+    });
+
+    function redirectToProducts() {
+        const query = document.getElementById('searchInput').value.trim();
+        if (query) {
+            // Passer la recherche comme paramètre URL
+            window.location.href = `Allproduct.html?search=${encodeURIComponent(query)}`;
+        }
+    }
+</script>
+</body>
+</html>

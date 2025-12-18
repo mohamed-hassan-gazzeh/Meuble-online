@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Meuble Online</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel='stylesheet' type='text/css' media='screen' href='accuiel.css'>
+    <script src='main.js'></script>
+</head>
+<body>
+    <nav class="navigateur">
+        <div class="contenu" >
+            <a href="accuiel.html" class="logo"><img src="logo.png" title="logo"></a>
+            <div class="recherche">
+                <input type="text" class="barre_recherche"  id="searchInput" placeholder="Rechercher un meuble...">
+                <button id="searchBtn"><span class="icon_recherche"><img src="recherche.png"></span></button>
+            </div>
+            <div class="icons">
+                <div class="social">
+                    <a href="#"><img src="facebook.png" title="facebook" class="facebook"></a>
+                    <a href="#" ><img src="instagramme.png" title="instagramme" class="instagramme"></a>
+                </div>
+                <div class="chariot">
+                    <img src="panier.png" title="chariot">
+                    <span class="cart-badge" id="cart-count">0</span>
+                </div>
+                <div class="compte">
+                    <a href="inscription.html"><img src="utilisateur.png" title="compte"></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="nav2">
+        <a href="accuiel.html" class="active">Accueil</a>
+        <ul>
+            <li class="has-submenu">
+                <a href="#produits">Produits</a>
+                <ul class="submenu">
+                    <li><a href="sallon/salon.html" >Salon</a></li>
+                    <li><a href="cuisin/cuisin.html">Cuisine</a></li>
+                    <li><a href="bain/salle_bain.html">Salle de bain</a></li>
+                    <li><a href="chambre_enfant/chambre_enfant.html">Chambre d'enfant</a></li>
+                    <li><a href="Chambre_coucher/Chambre_coucher.html">Chambre à coucher</a></li>
+                    <li><a href="bureautique/Bureautique.html">Bureautique</a></li>
+
+                </ul>
+            </li>
+        </ul>
+        <a href="offre.html">Offres</a>
+        <a href="service.html">Services</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <div id="slideshow-container">
+        <img src="salon-moderne.jpg" alt="sallon" class="active">
+        <img src="cuisine.jpg" alt="cuisine">
+        <img src="salle_de_bain.jpg" alt="bain">
+        <img src="enfant.jpg" alt="enfant">
+        <img src="parent.jpg" alt="parent">
+        <!-- Boutons -->
+        <span class="prev">&#10094;</span>
+        <span class="next">&#10095;</span>
+
+        <!-- Cercles -->
+        <div class="dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>  
+        </div>
+</div>
+<script>
+    const images = document.querySelectorAll('#slideshow-container img');
+    const dots = document.querySelectorAll('.dot');
+    const prev = document.querySelector('.prev');
+    const next = document.querySelector('.next');
+    let index = 0;
+
+    function showImage(i) {
+        images.forEach(img => img.classList.remove('active'));
+        dots.forEach(dot => dot.classList.remove('active'));
+        images[i].classList.add('active');
+        dots[i].classList.add('active');
+        index = i;
+    }
+
+    // Boutons manuel
+    prev.addEventListener('click', () => {
+        let newIndex = index - 1 < 0 ? images.length - 1 : index - 1;
+        showImage(newIndex);
+    });
+
+    next.addEventListener('click', () => {
+        let newIndex = (index + 1) % images.length;
+        showImage(newIndex);
+    });
+
+    dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => showImage(i));
+    });
+
+    // Défilement automatique toutes les 2 secondes
+    setInterval(() => {
+        let newIndex = (index + 1) % images.length;
+        showImage(newIndex);
+    },5000    );
+    </script>
+
+
+
+
+<!-- SECTION SALON -->
+<div class="section">
+        <div class="c_salon">
+            <p>MEUBLES POUR SALON</p>
+            
+            <div class="carousel-container" data-carousel="salon">
+                <button class="nav-btn prev">❮</button>
+                
+                <div class="products-slider">
+                    <div class="product-item">
+                        <a href="sallon/OneProduct.html">
+                            <img src="canapé.jpg" alt="Canapé Moderne">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Canapé Moderne</div>
+                            <small>850 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="sallon/tele1.html">
+                            <img src="table_tele.jpg" alt="Table pour Télévision">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Table pour Télé</div>
+                            <small>320 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="sallon/chaise1.html">
+                            <img src="chaise.jpg" alt="Chaise Design">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Chaise Design</div>
+                            <small>180 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="sallon/lamp1.html">
+                            <img src="lampadaire.jpg" alt="Lampadaire">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Lampadaire Salon</div>
+                            <small>220 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="sallon/table1.html">
+                            <img src="table_base.jpg" alt="Table Basse">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Table Basse</div>
+                            <small>280 DT</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="nav-btn next">❯</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION CUISINE -->
+    <div class="section">
+        <div class="c_salon">
+            <p>MEUBLES POUR CUISINE</p>
+            
+            <div class="carousel-container" data-carousel="cuisine">
+                <button class="nav-btn prev">❮</button>
+                
+                <div class="products-slider">
+                    <div class="product-item">
+                        <a href="cuisin/table1.html">
+                            <img src="table_cuisine.jpg" alt="Table Cuisine">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Table de Cuisine</div>
+                            <small>520 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="cuisin/bas1.html">
+                            <img src="meuble_bas.jpg" alt="Chaises Cuisine">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Meuble bas de cuisine</div>
+                            <small>380 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="cuisin/haut1.html">
+                            <img src="meuble_haut.jpg" alt="Buffet Cuisine">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">meuble haut de cuisine</div>
+                            <small>680 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="cuisin/buffet1.html">
+                            <img src="buffet.jpg" alt="Îlot Central">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Buffet de Cuisine</div>
+                            <small>920 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="cuisin/bas3.html">
+                            <img src="meuble_fr_ou_vc.jpg" alt="Étagère Murale">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Meuble pour Four ou Lave-vaisselle</div>
+                            <small>150 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="cuisin/chaise1.html">
+                            <img src="chaise_cuisine.jpg" alt="Tabourets Bar">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Chaises de cuisine</div>
+                            <small>290 DT</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="nav-btn next">❯</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION SALLE DE BAIN -->
+    <div class="section">
+        <div class="c_salon">
+            <p>MEUBLES POUR SALLE DE BAIN</p>
+            
+            <div class="carousel-container" data-carousel="salle-bain">
+                <button class="nav-btn prev">❮</button>
+                
+                <div class="products-slider">
+                    <div class="product-item">
+                        <a href="bain/colonne1.html">
+                            <img src="clonne.jpg" alt="Meuble Vasque">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Colonne de salle de bain</div>
+                            <small>720 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="bain/rangement1.html">
+                            <img src="rangement.jpg" alt="Armoire Miroir">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Meuble Rangement Salle de Bain</div>
+                            <small>340 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="bain/sous1.html">
+                            <img src="sous_lavabo.jpg" alt="Colonne de Rangement">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Meuble sous lavabo</div>
+                            <small>280 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="bain/mirroir1.html">
+                            <img src="Meuble_avec_miroir.jpg" alt="Étagère Salle de Bain">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Meuble avec miroir</div>
+                            <small>120 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="bain/port1.html">
+                            <img src="Porte-Serviettes.jpg" alt="Porte-Serviettes">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Porte-Serviettes</div>
+                            <small>85 DT</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="nav-btn next">❯</button>
+            </div>
+        </div>
+    </div>
+<!-- SECTION CHAMBRE DE ENFANTS -->
+    <div class="section">
+        <div class="c_salon">
+            <p>Meuble pour chambre d'enfant</p>
+            
+            <div class="carousel-container" data-carousel="enfant">
+                <button class="nav-btn prev">❮</button>
+                
+                <div class="products-slider">
+                    <div class="product-item">
+                        <a href="chambre_enfant/lit1.html">
+                            <img src="Lit_enfant_simple.jpg" alt="Lit enfant simple">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Lit enfant simple</div>
+                            <small>520 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="chambre_enfant/arrimoir1.html">
+                            <img src="Armoire_chambre_enfant.jpg" alt="Armoire chambre enfant">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Armoire chambre enfant</div>
+                            <small>380 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="chambre_enfant/bureau1.html">
+                            <img src="Bureau_enfant_avec_étagères.jpg" alt="Bureau enfant avec étagères">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Bureau enfant avec étagères</div>
+                            <small>680 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="chambre_enfant/nuit1.html">
+                            <img src="table_de_nuit_enfant.jpg" alt="table de nuit enfant">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Table de nuit enfant</div>
+                            <small>920 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="chambre_enfant/etage1.html">
+                            <img src="étagère_pour_chambre_enfant.jpg" alt="étagère pour chambre enfant">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Etagère pour chambre enfant</div>
+                            <small>150 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="chambre_enfant/chaise1.html">
+                            <img src="chaise_enfant.jpg" alt="chaise de Bureau enfant">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Chaise de Bureau enfant</div>
+                            <small>290 DT</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="nav-btn next">❯</button>
+            </div>
+        </div>
+    </div>
+<!-- SECTION CHAMBRE A COUCHER -->
+    <div class="section">
+        <div class="c_salon">
+            <p>Meuble pour chambre à coucher</p>
+            
+            <div class="carousel-container" data-carousel="chambre_coucher">
+                <button class="nav-btn prev">❮</button>
+                
+                <div class="products-slider">
+                    <div class="product-item">
+                        <a href="Chambre_coucher/lit1.html">
+                            <img src="Lit_chambre_à_coucher.jpg" alt="Lit a 2 places">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Lit à deux places</div>
+                            <small>520 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="Chambre_coucher/aremoir1.html">
+                            <img src="Armoire.jpg" alt="Armoire">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Armoire</div>
+                            <small>380 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="Chambre_coucher/nuit1.html">
+                            <img src="Table_de_nuit.jpg" alt="Table de nuit">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Table de nuit</div>
+                            <small>680 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="Chambre_coucher/coiffeuse1.html">
+                            <img src="Coiffeuse.jpg" alt="Coiffeuse">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Coiffeuse</div>
+                            <small>920 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="Chambre_coucher/coffre1.html">
+                            <img src="Coffre_de_rangement.jpg" alt="Coffre de rangement">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Coffre de rangement</div>
+                            <small>150 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="Chambre_coucher/led1.html">
+                            <img src="lamp.jpg" alt="veilleuse led lampe de chevet">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">veilleuse led lampe de chevet</div>
+                            <small>290 DT</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="nav-btn next">❯</button>
+            </div>
+        </div>
+    </div>
+<!-- SECTION BUREAITIQUE -->
+    <div class="section">
+        <div class="c_salon">
+            <p>Mobilier de Bureau</p>
+            <div class="carousel-container" data-carousel="bureautique">
+                <button class="nav-btn prev">❮</button>
+                
+                <div class="products-slider">
+                    <div class="product-item">
+                        <a href="bureautique/bureau1.html">
+                            <img src="Bureau-simple.jpg" alt="Bureau">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Bureau</div>
+                            <small>520 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="bureautique/chaise1.html">
+                            <img src="chaise_bureau.jpg" alt="Chaise de bureau">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Chaise de bureau</div>
+                            <small>380 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="bureautique/armoir1.html">
+                            <img src="Armoire_de_bureau.jpg" alt="Armoire de bureau">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Armoire de bureau</div>
+                            <small>680 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="bureautique/rn1.html">
+                            <img src="Table_de_réunion.jpg" alt="Table de réunion">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Table de réunion</div>
+                            <small>920 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="bureautique/bib1.html">
+                            <img src="bibliotheque_decotek.jpg" alt="Étagères">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Étagères</div>
+                            <small>150 DT</small>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <a href="bureautique/canapé1.html">
+                            <img src="canape.jpg" alt="canapé de bureau">
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">Canapé de bureau</div>
+                            <small>290 DT</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="nav-btn next">❯</button>
+            </div>
+        </div>
+    </div>
+<script>
+    // Objet pour stocker l'état de chaque carrousel
+        const carousels = {};
+
+        // Fonction pour calculer le nombre d'items visibles selon la largeur d'écran
+        function getVisibleItems() {
+            const width = window.innerWidth;
+            if (width <= 480) return 1;
+            if (width <= 768) return 2;
+            if (width <= 1024) return 3;
+            return 4;
+        }
+
+        // Initialiser un carrousel
+        function initCarousel(carouselName) {
+            const container = document.querySelector(`[data-carousel="${carouselName}"]`);
+            const slider = container.querySelector('.products-slider');
+            const items = slider.querySelectorAll('.product-item');
+            const prevBtn = container.querySelector('.prev');
+            const nextBtn = container.querySelector('.next');
+
+            carousels[carouselName] = {
+                currentSlide: 0,
+                container: container,
+                slider: slider,
+                items: items,
+                prevBtn: prevBtn,
+                nextBtn: nextBtn
+            };
+
+            // Événements des boutons
+            prevBtn.addEventListener('click', () => moveSlide(-1, carouselName));
+            nextBtn.addEventListener('click', () => moveSlide(1, carouselName));
+
+            updateButtons(carouselName);
+        }
+
+        // Déplacer le slide
+        function moveSlide(direction, carouselName) {
+            const carousel = carousels[carouselName];
+            const visibleItems = getVisibleItems();
+            const maxSlide = Math.ceil(carousel.items.length / visibleItems) - 1;
+
+            carousel.currentSlide += direction;
+
+            // Boucle infinie : revenir au début ou à la fin
+            if (carousel.currentSlide < 0) {
+                carousel.currentSlide = maxSlide;
+            } else if (carousel.currentSlide > maxSlide) {
+                carousel.currentSlide = 0;
+            }
+
+            updateSlider(carouselName);
+        }
+
+        // Mettre à jour la position du slider
+        function updateSlider(carouselName) {
+            const carousel = carousels[carouselName];
+            const visibleItems = getVisibleItems();
+            const itemWidth = carousel.items[0].offsetWidth;
+            const gap = 32; // 2rem en pixels
+            const offset = carousel.currentSlide * (itemWidth + gap) * visibleItems;
+
+            carousel.slider.style.transform = `translateX(-${offset}px)`;
+            updateButtons(carouselName);
+        }
+
+        // Mettre à jour l'état des boutons
+        function updateButtons(carouselName) {
+            // Les boutons restent toujours actifs (boucle infinie)
+            const carousel = carousels[carouselName];
+            carousel.prevBtn.disabled = false;
+            carousel.nextBtn.disabled = false;
+        }
+
+        // Initialiser tous les carrousels
+        initCarousel('salon');
+        initCarousel('cuisine');
+        initCarousel('salle-bain');
+        initCarousel('enfant');
+        initCarousel('chambre_coucher');
+        initCarousel('bureautique');
+        // Réinitialiser lors du redimensionnement
+        window.addEventListener('resize', () => {
+            Object.keys(carousels).forEach(carouselName => {
+                carousels[carouselName].currentSlide = 0;
+                updateSlider(carouselName);
+            });
+        });
+    </script>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>ABOUT US</h3>
+                <p>We create timeless furniture pieces that blend minimalist design with exceptional quality.</p>
+            </div>
+            <div class="footer-section">
+                <h3>QUICK LINKS</h3>
+                <a href="#">Shop All</a>
+                <a href="#">New Arrivals</a>
+                <a href="#">Best Sellers</a>
+                <a href="#">Sale</a>
+            </div>
+            <div class="footer-section">
+                <h3>CUSTOMER SERVICE</h3>
+                <a href="#">Contact Us</a>
+                <a href="#">Shipping Info</a>
+                <a href="#">Returns</a>
+                <a href="#">FAQ</a>
+            </div>
+            <div class="footer-section">
+                <h3>CONNECT</h3>
+                <a href="#">Instagram</a>
+                <a href="#">Pinterest</a>
+                <a href="#">Facebook</a>
+                <a href="#">Newsletter</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 <!--brand name--> | ALL RIGHTS RESERVED
+        </div>
+    </footer>
+<script>
+    document.getElementById('searchBtn').addEventListener('click', redirectToProducts);
+    document.getElementById('searchInput').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            redirectToProducts();
+        }
+    });
+
+    function redirectToProducts() {
+        const query = document.getElementById('searchInput').value.trim();
+        if (query) {
+            // Passer la recherche comme paramètre URL
+            window.location.href = `Allproduct.html?search=${encodeURIComponent(query)}`;
+        }
+    }
+</script>
+</body>
+</html>
